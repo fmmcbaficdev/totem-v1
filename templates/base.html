@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">🏛️ TOTEM DE ATENDIMENTO</div>
+            <div class="subtitle">Serviços Públicos Digitais</div>
+        </div>
+
+        <div class="main-content">
+            {% block content %}
+            {% endblock %}
+        </div>
+
+        <div class="accessibility-bar">
+            <div class="accessibility-icon" onclick="toggleHighContrast()" title="Alto Contraste" aria-label="Ativar alto contraste">🔆</div>
+            <div class="accessibility-icon" onclick="toggleFontSize()" title="Tamanho da Fonte" aria-label="Ajustar tamanho da fonte">🔤</div>
+            <div class="accessibility-icon" onclick="readScreen()" title="Leitura de Tela" aria-label="Ativar leitura de tela">🔊</div>
+        </div>
+
+        <button class="admin-button" onclick="adminLogin()" title="Acesso Administrativo" aria-label="Login administrativo">⚙️</button>
+    </div>
+
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>

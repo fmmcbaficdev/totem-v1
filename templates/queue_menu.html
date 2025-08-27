@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <!-- Tela 6: Menu de Senhas -->
+    <div class="screen" id="queue-menu">
+        <h1 style="margin-bottom: 40px; font-size: 2.5rem;">RETIRAR SENHA DE ATENDIMENTO</h1>
+        <p style="margin-bottom: 30px; font-size: 1.3rem;">Selecione o tipo de atendimento:</p>
+        <div class="menu-grid">
+            <button class="menu-button" onclick="generateTicket('RFR', 'Regularização Fundiária Rural')">
+                <div class="icon">🌾</div>
+                <div>REGULARIZAÇÃO FUNDIÁRIA RURAL</div>
+            </button>
+            <button class="menu-button" onclick="generateTicket('PRT', 'Protocolo')">
+                <div class="icon">📋</div>
+                <div>PROTOCOLO</div>
+            </button>
+            <button class="menu-button" onclick="generateTicket('SUP', 'Suporte Técnico')">
+                <div class="icon">🔧</div>
+                <div>SUPORTE TÉCNICO</div>
+            </button>
+            <button class="menu-button" onclick="generateTicket('OUT', 'Outros Serviços')">
+                <div class="icon">📝</div>
+                <div>OUTROS SERVIÇOS</div>
+            </button>
+        </div>
+        <div class="nav-buttons">
+            <button class="nav-button" onclick="showScreen('main-menu')">◀ VOLTAR</button>
+        </div>
+    </div>
+    
+{% endblock %}
+

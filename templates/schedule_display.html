@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <!-- Tela 4: Seleção de Setor para Horários -->
+    <div class="screen" id="schedule-sectors">
+        <h1 style="margin-bottom: 40px; font-size: 2.5rem;">HORÁRIOS DE ATENDIMENTO</h1>
+        <p style="margin-bottom: 30px; font-size: 1.3rem;">Selecione o setor desejado:</p>
+        <div class="menu-grid">
+            <button class="menu-button" onclick="showSchedule('Protocolo Geral', 'Segunda a Sexta, das 08h00 às 17h00', 'Segunda a Sexta, das 08h00 às 12h00 e das 14h00 às 17h00')">
+                <div class="icon">📋</div>
+                <div>PROTOCOLO GERAL</div>
+            </button>
+            <button class="menu-button" onclick="showSchedule('Regularização Fundiária', 'Segunda a Sexta, das 08h00 às 17h00', 'Segunda a Sexta, das 08h00 às 12h00 e das 14h00 às 17h00')">
+                <div class="icon">🏡</div>
+                <div>REGULARIZAÇÃO FUNDIÁRIA</div>
+            </button>
+            <button class="menu-button" onclick="showSchedule('Departamento Jurídico', 'Segunda a Sexta, das 09h00 às 16h00', 'Segunda a Sexta, das 09h00 às 12h00 e das 14h00 às 16h00')">
+                <div class="icon">⚖️</div>
+                <div>DEPARTAMENTO JURÍDICO</div>
+            </button>
+            <button class="menu-button" onclick="showSchedule('Atendimento Social', 'Segunda a Sexta, das 07h30 às 17h30', 'Segunda a Sexta, das 07h30 às 12h00 e das 13h30 às 17h30')">
+                <div class="icon">🤝</div>
+                <div>ATENDIMENTO SOCIAL</div>
+            </button>
+        </div>
+        <div class="nav-buttons">
+            <button class="nav-button" onclick="showScreen('info-menu')">◀ VOLTAR</button>
+        </div>
+    </div>
+   
+{% endblock %}

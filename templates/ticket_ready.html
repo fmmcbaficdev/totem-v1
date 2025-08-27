@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <!-- Tela 8: Senha Gerada -->
+    <div class="screen" id="ticket-ready">
+        <div class="queue-display">
+            <h2 style="color: #1e3a8a; margin-bottom: 20px;">SENHA GERADA</h2>
+            <div class="queue-number" id="ticket-number">RFR007</div>
+            <div class="queue-info">Dirija-se à sala de espera</div>
+            <div class="queue-info">Seu comprovante foi impresso</div>
+            <div style="margin-top: 30px;">
+                <button class="nav-button" onclick="showScreen('main-menu')" style="background: #22c55e; margin-right: 20px;">OK</button>
+                <button class="nav-button" onclick="showScreen('welcome-screen')">VOLTAR AO INÍCIO</button>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}

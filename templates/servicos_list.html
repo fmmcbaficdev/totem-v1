@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Serviços de {{ orgao.nome }}{% endblock %}
+
+{% block content %}
+<div class="screen active">
+    <h1 class="welcome-message">Serviços oferecidos por {{ orgao.nome }}</h1>
+    <div class="menu-grid">
+        {% for servico in servicos %}
+        <button class="menu-button" onclick="location.href='/servico/{{ servico.id }}/'">
+            <div class="icon">📄</div>
+            <div>{{ servico.nome }}</div>
+        </button>
+        {% empty %}
+        <p>Nenhum serviço cadastrado para este órgão.</p>
+        {% endfor %}
+    </div>
+    <div class="nav-buttons">
+        <button class="nav-button" onclick="location.href='/servicos-digitais/'">◀ Voltar</button>
+    </div>
+</div>
+{% endblock %}

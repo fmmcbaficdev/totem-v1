@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>Eventos e Avisos por Órgão</h1>
+    
+    {% for orgao in orgaos %}
+        <div class="orgao-section">
+            <h2>{{ orgao.nome }}</h2>
+            <div class="eventos-listagem">
+                {% for evento in orgao.eventosenoticias_set.all %}
+                    <div class="evento-item">
+                        <h3>{{ evento.titulo }}</h3>
+                        <p>{{ evento.conteudo|truncatechars:100 }}</p>
+                        <p><small>Publicado em: {{ evento.data_publicacao|date:"d/m/Y" }}</small></p>
+                        <a href="{% url 'detalhe_evento' evento.id %}">Ver Detalhes</a>
+                    </div>
+                {% empty %}
+                    <p>Nenhum evento para este órgão no momento.</p>
+                {% endfor %}
+            </div>
+        </div>
+    {% endfor %}
+{% endblock %}

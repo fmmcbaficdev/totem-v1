@@ -9,10 +9,14 @@ STATUS_CHOICES = [
     ('REJEITADO', 'Rejeitado'),
 ]
 
+# Opções para o status de pagamento
+STATUS_PAGAMENTO_CHOICES = [
+    ('PENDENTE', 'Pendente'),
+    ('PAGO', 'Pago'),
+    ('ISENTO', 'Isento'),
+]
+
 class Orgao(models.Model):
-    """
-    Modelo para representar os órgãos públicos que oferecem os serviços.
-    """
     nome = models.CharField(max_length=200, unique=True)
     sigla = models.CharField(max_length=50, blank=True, null=True)
     site = models.URLField(max_length=200, blank=True, null=True)
@@ -21,29 +25,37 @@ class Orgao(models.Model):
     def __str__(self):
         return self.nome
     
+class Categoria(models.Model):
+    # Campo para o nome da categoria.
+    nome = models.CharField(max_length=100)
+
+    # Este método define a representação do objeto.
+    def __str__(self):
+        return self.nome
+
+    class Meta:
+        verbose_name = "Categoria"
+        verbose_name_plural = "Categorias"
+        ordering = ['nome']
+
 
 class Servico(models.Model):
-    """
-    Modelo que representa um tipo de serviço.
-    O campo de informações detalhadas será adicionado
-    automaticamente pelo OneToOneField em InformacoesServico.
-    """
     nome = models.CharField(max_length=200, unique=True)
     descricao = models.TextField()
     categoria = models.CharField(max_length=50)
+    
     orgao = models.ForeignKey(
         'Orgao',
         on_delete=models.CASCADE,
         related_name='servicos'
     )
+    
+    taxas = models.ManyToManyField('Taxas', blank=True)
+    
     def __str__(self):
         return self.nome
 
 class InformacoesServico(models.Model):
-    """
-    Modelo para armazenar as informações detalhadas de um serviço,
-    com um link para o modelo Servico.
-    """
     servico = models.OneToOneField(
         Servico,
         on_delete=models.CASCADE,
@@ -78,30 +90,50 @@ class InformacoesServico(models.Model):
 
     def __str__(self):
         return f"Informações para o serviço: {self.servico.nome}"
+    
+class EventosENoticias(models.Model):
+    titulo = models.CharField(max_length=200)
+    conteudo = models.TextField()
+    data_publicacao = models.DateTimeField(auto_now_add=True)
+    imagem = models.ImageField(upload_to='eventos_e_noticias_imagens/', blank=True, null=True)
 
+    orgao = models.ForeignKey(Orgao, on_delete=models.CASCADE, related_name='eventos_e_noticias')
+    
+    # Adicionando o campo de categoria
+    categoria = models.ForeignKey(Categoria, on_delete=models.SET_NULL, null=True, blank=True)
+
+    def __str__(self):
+        return self.titulo
+
+    class Meta:
+        verbose_name = "Evento e Notícia"
+        verbose_name_plural = "Eventos e Notícias"
+        ordering = ['-data_publicacao']
+
+class Taxas(models.Model):
+    nome = models.CharField(max_length=255)
+    valor = models.DecimalField(max_digits=10, decimal_places=2)
+
+    def __str__(self):
+        return f"{self.nome} - R$ {self.valor}"
 
 class Requerimento(models.Model):
-    """
-    Modelo central que representa uma solicitação de serviço.
-    Cada requerimento está associado a um usuário e a um serviço.
-    """
-    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='requerimentos')
-    servico = models.ForeignKey(Servico, on_delete=models.CASCADE, related_name='requerimentos')
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='requerimentos_de_usuario')
+    servico = models.ForeignKey(Servico, on_delete=models.CASCADE, related_name='requerimentos_de_servico')
     status = models.CharField(max_length=15, choices=STATUS_CHOICES, default='PENDENTE')
     data_solicitacao = models.DateTimeField(auto_now_add=True)
     observacoes = models.TextField(blank=True, null=True)
+    status_pagamento = models.CharField(max_length=15, choices=STATUS_PAGAMENTO_CHOICES, default='PENDENTE')
 
     def __str__(self):
         return f"Requerimento #{self.id} para {self.servico.nome}"
 
 class PessoaFisica(models.Model):
-    """
-    Modelo para dados do Requerente - Pessoa Física.
-    """
-    requerimento = models.ForeignKey(
-        Requerimento,
+    requerimento = models.OneToOneField(
+        'Requerimento',
         on_delete=models.CASCADE,
-        related_name='pessoas_fisicas'
+        related_name='pessoa_fisica',
+        primary_key=True
     )
     nome = models.CharField(max_length=255)
     documento_identificacao = models.CharField(max_length=100)
@@ -128,13 +160,11 @@ class PessoaFisica(models.Model):
         return self.nome
 
 class PessoaJuridica(models.Model):
-    """
-    Modelo para dados do Requerente - Pessoa Jurídica.
-    """
-    requerimento = models.ForeignKey(
-        Requerimento,
+    requerimento = models.OneToOneField(
+        'Requerimento',
         on_delete=models.CASCADE,
-        related_name='pessoas_juridicas'
+        related_name='pessoa_juridica',
+        primary_key=True
     )
     razao_social = models.CharField(max_length=255)
     cnpj = models.CharField(max_length=18)
@@ -153,11 +183,8 @@ class PessoaJuridica(models.Model):
         return self.razao_social
 
 class Procurador(models.Model):
-    """
-    Modelo para dados do Requerente - Procurador.
-    """
     requerimento = models.ForeignKey(
-        Requerimento,
+        'Requerimento',
         on_delete=models.CASCADE,
         related_name='procuradores'
     )
@@ -172,10 +199,11 @@ class Procurador(models.Model):
         return self.nome
 
 class Imovel(models.Model):
-    """
-    Modelo para dados do Imóvel.
-    """
-    requerimento = models.OneToOneField(Requerimento, on_delete=models.CASCADE, related_name='imovel')
+    requerimento = models.OneToOneField(
+        'Requerimento',
+        on_delete=models.CASCADE,
+        related_name='imovel'
+    )
     municipio = models.CharField(max_length=100)
     loteamento_bairro = models.CharField(max_length=100)
     quadra = models.CharField(max_length=50)
@@ -185,12 +213,14 @@ class Imovel(models.Model):
         return f"Imóvel em {self.municipio}, Lote: {self.lote}"
 
 class DocumentoAnexado(models.Model):
-    """
-    Modelo para anexos de documentos.
-    """
-    requerimento = models.ForeignKey(Requerimento, on_delete=models.CASCADE, related_name='documentos')
+    requerimento = models.ForeignKey(
+        'Requerimento',
+        on_delete=models.CASCADE,
+        related_name='documentos_anexados'
+    )
     tipo_documento = models.CharField(max_length=255)
     arquivo = models.FileField(upload_to='documentos_regularizacao/')
 
     def __str__(self):
         return f"Documento: {self.tipo_documento} para Requerimento #{self.requerimento.id}"
+    

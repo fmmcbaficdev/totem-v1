@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <!-- Tela 3: Menu de Informações -->
+    <div class="screen" id="info-menu">
+        <h1 style="margin-bottom: 40px; font-size: 2.5rem;">CONSULTAR INFORMAÇÕES</h1>
+        <div class="menu-grid">
+            <button class="menu-button" onclick="showScreen('schedule-sectors')">
+                <div class="icon">🕒</div>
+                <div>HORÁRIOS DE ATENDIMENTO</div>
+            </button>
+            <button class="menu-button" onclick="showScreen('locations')">
+                <div class="icon">📍</div>
+                <div>LOCALIZAÇÃO DE SETORES</div>
+            </button>
+            <button class="menu-button" onclick="showScreen('phones')">
+                <div class="icon">📞</div>
+                <div>TELEFONES ÚTEIS</div>
+            </button>
+            <button class="menu-button" onclick="alert('Em desenvolvimento')">
+                <div class="icon">❓</div>
+                <div>OUTRAS INFORMAÇÕES</div>
+            </button>
+        </div>
+        <div class="nav-buttons">
+            <button class="nav-button" onclick="showScreen('main-menu')">◀ VOLTAR</button>
+        </div>
+    </div>
+
+{% endblock %}

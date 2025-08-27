@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Totem de Atendimento - Serviços Públicos{% endblock %}
+
+{% block content %}
+<!-- Tela 1: Boas-vindas -->
+<div class="screen active" id="welcome-screen">
+    <div class="welcome-message">Bem-vindo!</div>
+    <div class="welcome-subtitle">Acesse os serviços públicos de forma rápida e fácil</div>
+    <button class="start-button" onclick="showScreen('main-menu')">TOQUE PARA COMEÇAR</button>
+</div>
+
+<!-- Tela 2: Menu Principal -->
+<div class="screen" id="main-menu">
+    <h1 style="margin-bottom: 40px; font-size: 2.5rem;">MENU PRINCIPAL</h1>
+    <div class="menu-grid">
+        <button class="menu-button" onclick="location.href='{% url 'servicos_digitais' %}'">
+            <div class="icon">ℹ️</div>
+            <div>SERVIÇOS DIGITAIS</div>
+        </button>
+
+        <button class="menu-button" onclick="showScreen('queue-menu')">
+            <div class="icon">🎫</div>
+            <div>RETIRAR SENHA DE ATENDIMENTO</div>
+        </button>
+        <button class="menu-button" onclick="showScreen('print-menu')">
+            <div class="icon">🖨️</div>
+            <div>IMPRIMIR COMPROVANTE / QR CODE</div>
+        </button>
+        <button class="menu-button" onclick="showScreen('events-menu')">
+            <div class="icon">📢</div>
+            <div>EVENTOS E AVISOS</div>
+        </button>
+    </div>
+    <div class="nav-buttons">
+        <button class="nav-button" onclick="showScreen('welcome-screen')">◀ VOLTAR</button>
+        <button class="nav-button primary" onclick="showScreen('welcome-screen')">SAIR</button>
+    </div>
+</div>
+{% endblock %}
